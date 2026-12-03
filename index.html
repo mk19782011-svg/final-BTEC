@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان النهائي - اللغة الإنجليزية | الصف الأول الثانوي BTEC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0f172a;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --border: #e2e8f0;
+            --radius: 14px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .en-text {
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            flex: 1;
+        }
+
+        /* Header Banner */
+        .school-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+            color: white;
+            padding: 22px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .school-header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .school-header .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        /* Welcome Screen */
+        .welcome-box {
+            max-width: 560px;
+            margin: 10px auto;
+        }
+
+        .welcome-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .rules-list {
+            background: #f1f5f9;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            border-right: 4px solid var(--primary-light);
+            font-size: 0.95rem;
+        }
+
+        .rules-list li {
+            margin-bottom: 8px;
+            list-style-position: inside;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-top: 6px;
+            display: none;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #172554;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .teacher-entry {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+            text-align: center;
+        }
+
+        /* Exam Top Bar */
+        .exam-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 14px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+            gap: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-pill {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .cheat-pill {
+            background: var(--danger-bg);
+            color: var(--danger);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Question Grid (1 to 40) */
+        .q-grid-container {
+            background: white;
+            padding: 16px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .q-grid-title {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .q-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+            gap: 6px;
+            direction: ltr;
+        }
+
+        .q-num-btn {
+            height: 36px;
+            border: 1.5px solid var(--border);
+            background: #f8fafc;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--text-main);
+        }
+
+        .q-num-btn:hover {
+            border-color: var(--primary-light);
+        }
+
+        /* Answered State (Shaded) */
+        .q-num-btn.answered {
+            background: #dbeafe;
+            border-color: #2563eb;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+
+        /* Current Active Question */
+        .q-num-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.06);
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.35);
+        }
+
+        /* Question Card */
+        .passage-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+            text-align: left;
+            font-size: 0.98rem;
+            line-height: 1.75;
+            color: #0f172a;
+        }
+
+        .passage-label {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .q-type-tag {
+            font-size: 0.82rem;
+            background: #e2e8f0;
+            color: #334155;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+            text-align: left;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        /* Highlight & Underline Styling */
+        .highlight-phrase {
+            background-color: #fef08a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border-bottom: 2.5px solid #ca8a04;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            direction: ltr;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            text-align: left;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-light);
+            background: #f8fafc;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-letter {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        /* Result Screen */
+        .result-hero {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 12px 25px rgba(30, 58, 138, 0.25);
+        }
+
+        .score-circle .big-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-circle .total-num {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .review-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .review-item.correct {
+            border-left: 5px solid var(--success);
+            background: #f0fdf4;
+        }
+
+        .review-item.wrong {
+            border-left: 5px solid var(--danger);
+            background: #fef2f2;
+        }
+
+        /* Teacher Dashboard Table */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 26px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .school-header h1 { font-size: 1.2rem; }
+            .card { padding: 18px; }
+            .question-text { font-size: 1.02rem; }
+            .nav-controls { flex-wrap: wrap; }
+            .nav-controls .btn { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- School Header -->
+    <header class="school-header">
+        <h1>مدرسة الحسينية الثانوية للبنين</h1>
+        <div>الامتحان النهائي لمبحث اللغة الإنجليزية - الصف الأول الثانوي (BTEC)</div>
+        <div class="meta-badges">
+            <span class="badge">المعلم: محمد تيسير الخرشة</span>
+            <span class="badge">العلامة العظمى: 80</span>
+            <span class="badge">عدد الأسئلة: 40 سؤالاً</span>
+        </div>
+    </header>
+
+    <!-- 1. WELCOME / LOGIN SCREEN -->
+    <section id="welcome-screen" class="card welcome-box">
+        <h2 class="welcome-title">بوابة دخول الطالب للامتحان</h2>
+        
+        <ul class="rules-list">
+            <li><strong>توزيع الأسئلة:</strong> 40 سؤالاً (25 مفردات واستيعاب مقروء + 15 قواعد)، لكل سؤال علامتان.</li>
+            <li><strong>التنقل الحر:</strong> يمكنك الانتقال بين الأسئلة بحرية حتى دون الإجابة على السؤال الحالي.</li>
+            <li><strong>نظام الحماية:</strong> الخروج من صفحة الامتحان أو فتح نافذة أخرى يُعد محاولة غش، وبعد <strong>3 محاولات</strong> يُغلق الامتحان تلقائياً.</li>
+        </ul>
+
+        <div class="form-group">
+            <label for="student-name">اسم الطالب الثلاثي (باللغة العربية):</label>
+            <input type="text" id="student-name" class="form-control" placeholder="مثال: أحمد محمد علي الخرشة" autocomplete="off">
+            <div id="name-error" class="error-msg">يرجى إدخال اسمك الثلاثي كاملاً (ثلاثة مقاطع على الأقل) للمتابعة.</div>
+        </div>
+
+        <button type="button" id="start-btn" class="btn btn-primary" onclick="startExam()">
+            ابدأ الامتحان الآن
+        </button>
+
+        <div class="teacher-entry">
+            <button type="button" class="btn btn-outline" style="font-size: 0.9rem; padding: 8px 18px;" onclick="openTeacherLogin()">
+                لوحة المعلم (نتائج الطلاب)
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. EXAM SCREEN -->
+    <section id="exam-screen" class="hidden">
+        <!-- Top Status Bar -->
+        <div class="exam-top-bar">
+            <div>
+                <span style="color: var(--text-muted); font-size: 0.9rem;">الطالب:</span>
+                <strong id="display-student-name"></strong>
+            </div>
+            <div class="stat-pill">
+                الأسئلة المجابة: <span id="answered-count">0</span> / 40
+            </div>
+            <div class="cheat-pill">
+                تنبيهات الخروج: <span id="cheat-count">0</span> / 3
+            </div>
+        </div>
+
+        <!-- 40 Question Numbers Grid -->
+        <div class="q-grid-container">
+            <div class="q-grid-title">خريطة الأسئلة (السؤال المظلل بالأزرق الفاتح تم حله):</div>
+            <div class="q-grid" id="question-grid"></div>
+        </div>
+
+        <!-- Current Question Card -->
+        <div class="card">
+            <div class="q-header">
+                <strong style="color: var(--primary); font-size: 1.1rem;">السؤال رقم <span id="current-q-num">1</span> من 40</strong>
+                <span class="q-type-tag" id="q-category-badge">Vocabulary</span>
+            </div>
+
+            <!-- Reading Passage (Shown only for reading questions) -->
+            <div id="passage-container" class="passage-box hidden">
+                <span class="passage-label">Read the passage carefully to answer the question:</span>
+                <div id="passage-text"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="question-text" id="question-text"></div>
+
+            <!-- 4 Options -->
+            <div class="options-list" id="options-container"></div>
+
+            <!-- Navigation Buttons -->
+            <div class="nav-controls">
+                <button type="button" class="btn btn-outline" id="prev-btn" onclick="prevQuestion()">
+                    &rarr; السؤال السابق
+                </button>
+                <button type="button" class="btn btn-success" id="finish-btn" onclick="confirmFinish()">
+                    تسليم الامتحان وإنهاء
+                </button>
+                <button type="button" class="btn btn-primary" style="width: auto;" id="next-btn" onclick="nextQuestion()">
+                    السؤال التالي &larr;
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. RESULT SCREEN -->
+    <section id="result-screen" class="card hidden">
+        <div class="result-hero">
+            <h2 id="result-status-title" style="color: var(--primary); margin-bottom: 8px;">تم تسليم الامتحان بنجاح</h2>
+            <p id="result-student-info" style="font-size: 1.1rem; font-weight: 700; margin-bottom: 20px;"></p>
+
+            <div class="score-circle">
+                <span class="big-num" id="final-score">0</span>
+                <span class="total-num">من 80</span>
+            </div>
+
+            <p id="result-summary-text" style="font-size: 1.05rem; margin-bottom: 20px;"></p>
+
+            <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" onclick="toggleReview()">
+                    مراجعة الإجابات التفصيلية
+                </button>
+                <button type="button" class="btn btn-primary" style="width: auto;" onclick="location.reload()">
+                    العودة للصفحة الرئيسية
+                </button>
+            </div>
+        </div>
+
+        <div id="review-container" class="hidden" style="margin-top: 28px; border-top: 2px solid var(--border); padding-top: 20px;">
+            <h3 style="margin-bottom: 16px;">مراجعة الإجابات (الأخضر صحيح، الأحمر خطأ):</h3>
+            <div id="review-list"></div>
+        </div>
+    </section>
+
+    <!-- 4. TEACHER DASHBOARD SCREEN -->
+    <section id="teacher-screen" class="card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <div>
+                <h2 style="color: var(--primary);">لوحة المعلم - سجل علامات الطلاب</h2>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">المعلم: محمد تيسير الخرشة | مدرسة الحسينية الثانوية للبنين</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-success" onclick="exportToExcel()">
+                    تصدير إلى ملف Excel
+                </button>
+                <button type="button" class="btn btn-danger" onclick="clearAllResults()">
+                    مسح المحتوى بالكامل
+                </button>
+                <button type="button" class="btn btn-outline" onclick="closeTeacherDashboard()">
+                    خروج
+                </button>
+            </div>
+        </div>
+
+        <div id="db-status-note" style="font-size: 0.85rem; background: #eff6ff; padding: 8px 14px; border-radius: 8px; margin-bottom: 14px; color: var(--primary);"></div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>اسم الطالب الثلاثي</th>
+                        <th>العلامة (من 80)</th>
+                        <th>الإجابات الصحيحة</th>
+                        <th>الحالة</th>
+                        <th>التاريخ والوقت</th>
+                    </tr>
+                </thead>
+                <tbody id="teacher-table-body">
+                    <tr><td colspan="6" style="text-align: center;">جاري تحميل البيانات...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<!-- ANTI-CHEAT WARNING MODAL -->
+<div id="cheat-modal" class="modal-overlay">
+    <div class="modal-box">
+        <div style="font-size: 3rem; color: var(--danger); margin-bottom: 10px;">&#9888;</div>
+        <h3 style="color: var(--danger); margin-bottom: 10px;">تحذير أمني - محاولة مغادرة الصفحة!</h3>
+        <p id="cheat-modal-text" style="margin-bottom: 20px; font-weight: 600;"></p>
+        <button type="button" class="btn btn-danger" style="width: 100%;" onclick="closeCheatModal()">فهمت، العودة للامتحان</button>
+    </div>
+</div>
+
+<!-- TEACHER PASSWORD MODAL -->
+<div id="teacher-modal" class="modal-overlay">
+    <div class="modal-box">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">دخول لوحة المعلم</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">أدخل الرمز السري الخاص بالمعلم لعرض النتائج</p>
+        <input type="password" id="teacher-pass-input" class="form-control" style="text-align: center; direction: ltr; margin-bottom: 10px;" placeholder="أدخل الرمز السري">
+        <div id="teacher-pass-error" class="error-msg" style="margin-bottom: 12px;">الرمز السري غير صحيح!</div>
+        <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn btn-primary" onclick="verifyTeacherPassword()">دخول</button>
+            <button type="button" class="btn btn-outline" onclick="closeTeacherModal()">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * =========================================================================
+     * إعدادات ربط قاعدة بيانات Firebase Realtime Database
+     * ضع رابط مشروعك في المتغير أدناه (بدون شرطة مائلة في النهاية)
+     * مثال: "https://your-project-id-default-rtdb.firebaseio.com"
+     * =========================================================================
+     */
+    const FIREBASE_DB_URL = ""; // <-- ضع رابط قاعدة بياناتك هنا
+    const TEACHER_SECRET = "MK1978mk";
+    const LOCAL_STORAGE_KEY = "btec_final_exam_results_mk";
+
+    /**
+     * بنك الأسئلة: 40 سؤالاً (25 مفردات واستيعاب مقروء + 15 قواعد)
+     */
+    const QUESTION_BANK = [
+        // --- 6 أسئلة قطعة استيعاب مقروء (مع الفقرة الخاصة بكل سؤال) ---
+        {
+            type: "Reading & Vocabulary",
+            passage: "As a child, Jane loved reading books about a fictional character called Dr Dolittle, who could talk to animals. Perhaps this is what inspired her to go to Africa when she was in her 20s. Here she came across a scientist who asked Jane if she might want a job observing chimpanzees in the wild. She immediately said yes. She went with her mother to the shores of Lake Tanganyika in Tanzania to start her new job, and it was not long before she made out a group of chimpanzees in the trees around an area now called the Gombe Stream National Park.",
+            question: "Where did Jane Goodall travel with her mother to start her job observing chimpanzees?",
+            options: [
+                "The shores of Lake Tanganyika in Tanzania",
+                "A research laboratory in England",
+                "The northern plains of Kenya",
+                "A wildlife reserve in South Africa"
+            ],
+            correct: "The shores of Lake Tanganyika in Tanzania"
+        },
+        {
+            type: "Reading & Vocabulary",
+            passage: "How could a young English woman with no scientific training possibly make contact with a group of wild chimpanzees? At first, the animals ran away as soon as they saw her. But maybe because she knew very little about these wild animals, it is highly likely that her calmness gained their trust. It was only later that Jane would learn how dangerous they could be.",
+            question: "Why did the wild chimpanzees eventually trust Jane Goodall despite her lack of scientific training?",
+            options: [
+                "Because her calmness likely gained their trust",
+                "Because she offered them food every morning",
+                "Because she arrived with a large team of scientists",
+                "Because they were already used to visitors"
+            ],
+            correct: "Because her calmness likely gained their trust"
+        },
+        {
+            type: "Reading & Vocabulary",
+            passage: "She saw that different groups of chimpanzees had battles in which they tried to wipe out the rival group. But before this, her studies showed her that the chimpanzees could clearly communicate, allowing them to groom and help each other, share food as well as have arguments. Jane pointed out that the animals couldn't communicate using language like people, but they could communicate by touch and sound. Amazingly, she also realised they could use sign language.",
+            question: "According to the paragraph above, how can chimpanzees communicate?",
+            options: [
+                "By using touch, sound, and sign language",
+                "By speaking human languages and writing",
+                "Only by sharing food with rival groups",
+                "Only through battles and arguments"
+            ],
+            correct: "By using touch, sound, and sign language"
+        },
+        {
+            type: "Reading & Vocabulary",
+            passage: "At this time, people believed that only humans could use tools, but Jane watched chimpanzees using sticks to take ants from a tree, and then used the sticks to feed the ants to their young. Through her work, Jane spelled out to the scientific community for the first time that animals, too, could use tools.",
+            question: "What did Jane Goodall watch chimpanzees use to get ants from a tree?",
+            options: [
+                "Sticks",
+                "Stones",
+                "Leaves",
+                "Branches only for shelter"
+            ],
+            correct: "Sticks"
+        },
+        {
+            type: "Reading & Vocabulary",
+            passage: "Jane went on to write a number of books about her work. As well as explaining chimpanzees' highly developed social behaviour, she taught us that they are omnivores (people used to think they were vegetarian). In 2002, she became a UN Messenger for Peace.",
+            question: "What previous belief about chimpanzees' diet did Jane Goodall correct?",
+            options: [
+                "That they were vegetarian",
+                "That they were carnivores",
+                "That they were omnivores",
+                "That they ate only insects"
+            ],
+            correct: "That they were vegetarian"
+        },
+        {
+            type: "Reading & Vocabulary",
+            passage: "In my opinion, Jane Goodall brought about a complete change in the way people understood how animals can communicate. Since her work in Tanzania, naturalists have continued to study different forms of communication between animals such as whales and elephants, who can pick up sounds made by other whales and elephants over large distances.",
+            question: "Which animals are mentioned as examples studied by naturalists for picking up sounds over large distances?",
+            options: [
+                "Whales and elephants",
+                "Horses and camels",
+                "Lions and tigers",
+                "Dolphins and eagles"
+            ],
+            correct: "Whales and elephants"
+        },
+
+        // --- 19 سؤال مفردات (ليكون مجموع الكلمات والقطعة = 25 سؤالاً) ---
+        {
+            type: "Vocabulary",
+            question: "I think you're _______ on! I like it!",
+            options: ["spot", "track", "hand", "finger"],
+            correct: "spot"
+        },
+        {
+            type: "Vocabulary",
+            question: "I can't quite put my _______ on it.",
+            options: ["finger", "point", "grab", "track"],
+            correct: "finger"
+        },
+        {
+            type: "Vocabulary",
+            question: "<span class='highlight-phrase'><u>I can't stop smiling!</u></span> At last, I bought a new tablet. The underlined phrase expresses ...",
+            options: ["happiness", "melting down", "sadness", "annoyance"],
+            correct: "happiness"
+        },
+        {
+            type: "Vocabulary",
+            question: "She felt very _______ as she waited for her job interview.",
+            options: ["tense", "bewildered", "livid", "ecstatic"],
+            correct: "tense"
+        },
+        {
+            type: "Vocabulary",
+            question: "Owls are _______ animals that can see very well at night.",
+            options: ["nocturnal", "solitary", "furry", "marine"],
+            correct: "nocturnal"
+        },
+        {
+            type: "Vocabulary",
+            question: "The _______ heat caused the pavement to melt!",
+            options: ["blistering", "acid", "erosion", "turbines"],
+            correct: "blistering"
+        },
+        {
+            type: "Vocabulary",
+            question: "The underlined phrase <span class='highlight-phrase'><u>\"jump into somebody's throat\"</u></span> means ...",
+            options: [
+                "to react angrily to something",
+                "to not stop talking about something",
+                "to ask someone a lot of questions quickly",
+                "to have to make the final point"
+            ],
+            correct: "to react angrily to something"
+        },
+        {
+            type: "Vocabulary",
+            question: "Known deposits of _______ fuels may run out in the next 50–150 years.",
+            options: ["fossil", "acid", "endangered", "fumes"],
+            correct: "fossil"
+        },
+        {
+            type: "Vocabulary",
+            question: "I was embarrassed when he _______ that I had made some basic spelling mistakes.",
+            options: ["pointed out", "brought about", "came across", "make out"],
+            correct: "pointed out"
+        },
+        {
+            type: "Vocabulary",
+            question: "That's a weight off my _______.",
+            options: ["mind", "sick", "breathe", "out"],
+            correct: "mind"
+        },
+        {
+            type: "Vocabulary",
+            question: "I couldn't get a word in _______.",
+            options: ["edgeways", "stop", "sideways", "drop"],
+            correct: "edgeways"
+        },
+        {
+            type: "Vocabulary",
+            question: "Blue whales have few natural _______ other than man.",
+            options: ["predators", "endangered", "extinct", "solitary"],
+            correct: "predators"
+        },
+        {
+            type: "Vocabulary",
+            question: "To destroy something completely means to _______.",
+            options: ["wipe out", "get across", "point out", "bring about"],
+            correct: "wipe out"
+        },
+        {
+            type: "Vocabulary",
+            question: "Insects are _______ because they do not have a backbone.",
+            options: ["invertebrates", "solitary", "slimy", "marine"],
+            correct: "invertebrates"
+        },
+        {
+            type: "Vocabulary",
+            question: "Often the best way to _______ a conversation is simply to comment on the weather.",
+            options: ["strike up", "pay", "create", "hit up"],
+            correct: "strike up"
+        },
+        {
+            type: "Vocabulary",
+            question: "Below average rainfall can result in water _______.",
+            options: ["scarcity", "blistering", "turbines", "acid"],
+            correct: "scarcity"
+        },
+        {
+            type: "Vocabulary",
+            question: "Pollution in the atmosphere results in _______ rain.",
+            options: ["acid", "erosion", "turbines", "blistering"],
+            correct: "acid"
+        },
+        {
+            type: "Vocabulary",
+            question: "I can't make up my _______ which one though.",
+            options: ["mind", "head", "say", "hand"],
+            correct: "mind"
+        },
+        {
+            type: "Vocabulary",
+            question: "The underlined phrase <span class='highlight-phrase'><u>\"put somebody on the spot\"</u></span> means ...",
+            options: [
+                "to embarrass someone by forcing them to answer a difficult question",
+                "to be unable to say anything because someone else is talking all the time",
+                "to not stop talking about something",
+                "to have to make the final point"
+            ],
+            correct: "to embarrass someone by forcing them to answer a difficult question"
+        },
+
+        // --- 15 سؤال قواعد (Grammar) ---
+        {
+            type: "Grammar",
+            question: "I _______ texting to calling.",
+            options: ["prefer", "writes", "don't usually send", "Are you using"],
+            correct: "prefer"
+        },
+        {
+            type: "Grammar",
+            question: "I hope I _______ so much money by the time I'm 40 that I won't need to work anymore.",
+            options: ["will have earned", "earns", "earn", "earned"],
+            correct: "will have earned"
+        },
+        {
+            type: "Grammar",
+            question: "I usually take a break from my screen _______ to rest my eyes.",
+            options: ["from time to time", "since nine o'clock", "right now", "ever since"],
+            correct: "from time to time"
+        },
+        {
+            type: "Grammar",
+            question: "Send me the details ... <span class='highlight-phrase'><u>I'll take a look.</u></span> The function of the underlined sentence is ...",
+            options: [
+                "a future action decided now",
+                "a timetabled or scheduled future event",
+                "something that has already been decided",
+                "an action expected to happen in the normal course of events"
+            ],
+            correct: "a future action decided now"
+        },
+        {
+            type: "Grammar",
+            question: "This time next week, you _______ your presentation about climate change but you won't have finished yet!",
+            options: ["will be giving", "gives", "will have given", "gave"],
+            correct: "will be giving"
+        },
+        {
+            type: "Grammar",
+            question: "They've written several very long essays. The <span class='highlight-phrase'><u>present perfect</u></span> here is used for ...",
+            options: [
+                "finished actions in the past when we don't say exactly when they happened",
+                "routines and habits",
+                "actions and states which began in the past and continue until now",
+                "actions in progress at a specific time in the past"
+            ],
+            correct: "finished actions in the past when we don't say exactly when they happened"
+        },
+        {
+            type: "Grammar",
+            question: "By six o'clock, they _______ for 24 hours non-stop to clear up the damage caused by the flood.",
+            options: ["will have been working", "will be working", "will work", "works"],
+            correct: "will have been working"
+        },
+        {
+            type: "Grammar",
+            question: "Hani was riding his bike when he _______ his phone.",
+            options: ["dropped", "were dropping", "drop", "drops"],
+            correct: "dropped"
+        },
+        {
+            type: "Grammar",
+            question: "Can I call you back? I _______ to someone else at the moment.",
+            options: ["'m talking", "Do you know", "'s talking", "are becoming"],
+            correct: "'m talking"
+        },
+        {
+            type: "Grammar",
+            question: "Fawzi writes at least ten texts every day. The <span class='highlight-phrase'><u>present simple</u></span> here is used for ...",
+            options: [
+                "routines and habits / things that happen repeatedly",
+                "actions and states which began in the past and continue until now",
+                "actions in progress at a specific time in the past",
+                "finished actions in the past when we don't say when"
+            ],
+            correct: "routines and habits / things that happen repeatedly"
+        },
+        {
+            type: "Grammar",
+            question: "I _______ selling them online once I have enough items to sell.",
+            options: ["am thinking of", "is thinking of", "was thinking of", "are thinking of"],
+            correct: "am thinking of"
+        },
+        {
+            type: "Grammar",
+            question: "According to my phone, I've spent 67 minutes online _______.",
+            options: ["since nine o'clock", "from time to time", "right now", "ever since"],
+            correct: "since nine o'clock"
+        },
+        {
+            type: "Grammar",
+            question: "_______ your laptop right now? I'd like to borrow it.",
+            options: ["Are you using", "writes", "don't usually send", "prefer"],
+            correct: "Are you using"
+        },
+        {
+            type: "Grammar",
+            question: "By 2075, the population of the world _______ to more than nine billion.",
+            options: ["will have risen", "have risen", "will be rising", "rise"],
+            correct: "will have risen"
+        },
+        {
+            type: "Grammar",
+            question: "<span class='highlight-phrase'><u>The lecture is going to start soon.</u></span> The sentence that has a similar meaning is ...",
+            options: [
+                "The lecture is about to start soon.",
+                "The lecture was about to start soon.",
+                "The lecture are about to start soon.",
+                "The lecture were about to start soon."
+            ],
+            correct: "The lecture is about to start soon."
+        }
+    ];
+
+    // State Variables
+    let shuffledQuestions = [];
+    let userAnswers = {};
+    let currentIndex = 0;
+    let studentName = "";
+    let examActive = false;
+    let cheatWarnings = 0;
+    let lastCheatTime = 0;
+    let currentDisplayedRecords = [];
+
+    // Shuffle Utility (Fisher-Yates)
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // 1. Start Exam Function (Instant & Reliable)
+    function startExam() {
+        const inputEl = document.getElementById("student-name");
+        const errorEl = document.getElementById("name-error");
+        const rawName = inputEl.value.trim().replace(/\s+/g, " ");
+        const nameParts = rawName.split(" ");
+
+        // Validate triple name (at least 3 words)
+        if (nameParts.length < 3 || rawName.length < 6) {
+            errorEl.style.display = "block";
+            inputEl.focus();
+            return;
+        }
+
+        errorEl.style.display = "none";
+        studentName = rawName;
+
+        // Shuffle questions and options every time
+        shuffledQuestions = shuffleArray(QUESTION_BANK).map((q, idx) => ({
+            ...q,
+            id: idx,
+            shuffledOptions: shuffleArray(q.options)
+        }));
+
+        userAnswers = {};
+        currentIndex = 0;
+        cheatWarnings = 0;
+        examActive = true;
+
+        // Update UI
+        document.getElementById("display-student-name").textContent = studentName;
+        document.getElementById("cheat-count").textContent = "0";
+        document.getElementById("answered-count").textContent = "0";
+
+        document.getElementById("welcome-screen").classList.add("hidden");
+        document.getElementById("exam-screen").classList.remove("hidden");
+
+        buildQuestionGrid();
+        renderQuestion(0);
+    }
+
+    // Build 1-40 Grid
+    function buildQuestionGrid() {
+        const grid = document.getElementById("question-grid");
+        grid.innerHTML = "";
+        for (let i = 0; i < shuffledQuestions.length; i++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "q-num-btn";
+            btn.id = `grid-btn-${i}`;
+            btn.textContent = i + 1;
+            btn.onclick = () => renderQuestion(i);
+            grid.appendChild(btn);
+        }
+    }
+
+    // Update Grid Shading & Answered Count
+    function updateGridAndStats() {
+        let answeredTotal = 0;
+        for (let i = 0; i < shuffledQuestions.length; i++) {
+            const btn = document.getElementById(`grid-btn-${i}`);
+            btn.classList.remove("active", "answered");
+
+            if (userAnswers[i] !== undefined) {
+                btn.classList.add("answered");
+                answeredTotal++;
+            }
+            if (i === currentIndex) {
+                btn.classList.add("active");
+            }
+        }
+        document.getElementById("answered-count").textContent = answeredTotal;
+    }
+
+    // Render Question by Index
+    function renderQuestion(index) {
+        currentIndex = index;
+        const q = shuffledQuestions[index];
+
+        document.getElementById("current-q-num").textContent = index + 1;
+        document.getElementById("q-category-badge").textContent = q.type;
+
+        // Handle Reading Passage
+        const passageContainer = document.getElementById("passage-container");
+        if (q.passage) {
+            document.getElementById("passage-text").textContent = q.passage;
+            passageContainer.classList.remove("hidden");
+        } else {
+            passageContainer.classList.add("hidden");
+        }
+
+        // Set Question Text (supports HTML for underline/highlight)
+        document.getElementById("question-text").innerHTML = `${index + 1}) ${q.question}`;
+
+        // Render Options
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        q.shuffledOptions.forEach((optText, optIdx) => {
+            const item = document.createElement("div");
+            item.className = "option-item";
+            if (userAnswers[index] === optText) {
+                item.classList.add("selected");
+            }
+
+            item.innerHTML = `
+                <span class="option-letter">${letters[optIdx]}</span>
+                <span>${optText}</span>
+            `;
+
+            item.onclick = () => selectOption(index, optText);
+            optionsContainer.appendChild(item);
+        });
+
+        // Navigation Button States
+        document.getElementById("prev-btn").disabled = (index === 0);
+        document.getElementById("prev-btn").style.opacity = (index === 0) ? "0.5" : "1";
+
+        const nextBtn = document.getElementById("next-btn");
+        if (index === shuffledQuestions.length - 1) {
+            nextBtn.classList.add("hidden");
+        } else {
+            nextBtn.classList.remove("hidden");
+        }
+
+        updateGridAndStats();
+    }
+
+    function selectOption(qIndex, optionText) {
+        userAnswers[qIndex] = optionText;
+        renderQuestion(qIndex);
+    }
+
+    function nextQuestion() {
+        if (currentIndex < shuffledQuestions.length - 1) {
+            renderQuestion(currentIndex + 1);
+        }
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            renderQuestion(currentIndex - 1);
+        }
+    }
+
+    // Anti-Cheat Detection (Tab switch / Window blur)
+    function handleCheatAttempt() {
+        if (!examActive) return;
+        const now = Date.now();
+        // Prevent double-firing within 1.5 seconds (e.g., blur + visibilitychange)
+        if (now - lastCheatTime < 1500) return;
+        lastCheatTime = now;
+
+        cheatWarnings++;
+        document.getElementById("cheat-count").textContent = cheatWarnings;
+
+        if (cheatWarnings >= 3) {
+            closeCheatModal();
+            finishExam("تم إغلاق الامتحان تلقائياً بسبب تجاوز الحد المسموح لمحاولات الخروج (3 محاولات).");
+        } else {
+            document.getElementById("cheat-modal-text").textContent =
+                `تم رصد مغادرتك لصفحة الامتحان! هذه المخالفة رقم (${cheatWarnings} من 3). في المرة الثالثة سيتم إنهاء الامتحان وحفظ علامتك الحالية.`;
+            document.getElementById("cheat-modal").style.display = "flex";
+        }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && examActive) {
+            handleCheatAttempt();
+        }
+    });
+
+    window.addEventListener("blur", () => {
+        if (examActive) {
+            handleCheatAttempt();
+        }
+    });
+
+    function closeCheatModal() {
+        document.getElementById("cheat-modal").style.display = "none";
+    }
+
+    // Finish Exam Confirmation
+    function confirmFinish() {
+        const answeredCount = Object.keys(userAnswers).length;
+        const unanswered = shuffledQuestions.length - answeredCount;
+        let msg = "هل أنت متأكد من رغبتك في تسليم الامتحان؟";
+        if (unanswered > 0) {
+            msg = `تنبيه: لديك (${unanswered}) سؤال لم تقم بالإجابة عليه. هل تريد التسليم على أي حال؟`;
+        }
+        if (confirm(msg)) {
+            finishExam("تم تسليم الامتحان بنجاح");
+        }
+    }
+
+    // Calculate Score, Save to Firebase/Local, and Show Results
+    async function finishExam(statusReason) {
+        examActive = false;
+        closeCheatModal();
+
+        let correctCount = 0;
+        shuffledQuestions.forEach((q, idx) => {
+            if (userAnswers[idx] === q.correct) {
+                correctCount++;
+            }
+        });
+
+        // 40 questions * 2 marks = 80
+        const finalScore = correctCount * 2;
+        const isCheated = cheatWarnings >= 3;
+
+        const record = {
+            studentName: studentName,
+            score: finalScore,
+            correctCount: correctCount,
+            totalQuestions: shuffledQuestions.length,
+            status: isCheated ? "إغلاق تلقائي (غش)" : "مكتمل",
+            timestamp: new Date().toLocaleString("ar-JO")
+        };
+
+        // Save result
+        await saveResultRecord(record);
+
+        // Switch UI to Result Screen
+        document.getElementById("exam-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+
+        document.getElementById("result-status-title").textContent = statusReason;
+        document.getElementById("result-status-title").style.color = isCheated ? "var(--danger)" : "var(--success)";
+        document.getElementById("result-student-info").textContent = `الطالب: ${studentName}`;
+        document.getElementById("final-score").textContent = finalScore;
+        document.getElementById("result-summary-text").textContent =
+            `لقد أجبت بشكل صحيح على ${correctCount} سؤالاً من أصل 40 سؤالاً.`;
+
+        buildReviewSection();
+    }
+
+    function buildReviewSection() {
+        const reviewList = document.getElementById("review-list");
+        reviewList.innerHTML = "";
+
+        shuffledQuestions.forEach((q, idx) => {
+            const studentAns = userAnswers[idx];
+            const isCorrect = studentAns === q.correct;
+
+            const div = document.createElement("div");
+            div.className = `review-item ${isCorrect ? "correct" : "wrong"}`;
+            div.innerHTML = `
+                <div style="font-weight: 700; margin-bottom: 6px;">${idx + 1}) ${q.question}</div>
+                <div style="font-size: 0.92rem;">
+                    <strong>Your Answer:</strong> 
+                    <span style="color: ${isCorrect ? "var(--success)" : "var(--danger)"}; font-weight: 600;">
+                        ${studentAns ? studentAns : "No Answer (لم يتم الحل)"}
+                    </span>
+                </div>
+                ${!isCorrect ? `<div style="font-size: 0.92rem; color: var(--success); margin-top: 4px;"><strong>Correct Answer:</strong> ${q.correct}</div>` : ""}
+            `;
+            reviewList.appendChild(div);
+        });
+    }
+
+    function toggleReview() {
+        document.getElementById("review-container").classList.toggle("hidden");
+    }
+
+    /**
+     * =========================================================================
+     * Firebase Realtime Database & LocalStorage Integration
+     * =========================================================================
+     */
+    async function saveResultRecord(record) {
+        // 1. Always save locally as immediate backup
+        const localData = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "[]");
+        localData.push(record);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(localData));
+
+        // 2. If Firebase URL is configured, push to Realtime Database
+        if (FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("http")) {
+            try {
+                await fetch(`${FIREBASE_DB_URL}/exam_results.json`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(record)
+                });
+            } catch (err) {
+                console.error("Firebase Save Error:", err);
+            }
+        }
+    }
+
+    // Teacher Dashboard Controls
+    function openTeacherLogin() {
+        document.getElementById("teacher-pass-input").value = "";
+        document.getElementById("teacher-pass-error").style.display = "none";
+        document.getElementById("teacher-modal").style.display = "flex";
+        document.getElementById("teacher-pass-input").focus();
+    }
+
+    function closeTeacherModal() {
+        document.getElementById("teacher-modal").style.display = "none";
+    }
+
+    function verifyTeacherPassword() {
+        const entered = document.getElementById("teacher-pass-input").value;
+        if (entered === TEACHER_SECRET) {
+            closeTeacherModal();
+            document.getElementById("welcome-screen").classList.add("hidden");
+            document.getElementById("teacher-screen").classList.remove("hidden");
+            loadTeacherResults();
+        } else {
+            document.getElementById("teacher-pass-error").style.display = "block";
+        }
+    }
+
+    // Allow Enter key in password modal
+    document.getElementById("teacher-pass-input").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") verifyTeacherPassword();
+    });
+
+    function closeTeacherDashboard() {
+        document.getElementById("teacher-screen").classList.add("hidden");
+        document.getElementById("welcome-screen").classList.remove("hidden");
+    }
+
+    async function loadTeacherResults() {
+        const tbody = document.getElementById("teacher-table-body");
+        const statusNote = document.getElementById("db-status-note");
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center;">جاري جلب النتائج...</td></tr>`;
+
+        let records = [];
+
+        if (FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("http")) {
+            statusNote.textContent = "حالة الاتصال: متصل بقاعدة بيانات Firebase Realtime Database السحابية.";
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/exam_results.json`);
+                const data = await res.json();
+                if (data) {
+                    records = Object.values(data);
+                }
+            } catch (err) {
+                statusNote.textContent = "تعذر الاتصال بقاعدة Firebase، يتم عرض النسخة المحفوظة محلياً.";
+                records = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "[]");
+            }
+        } else {
+            statusNote.textContent = "ملاحظة: يتم عرض النتائج من ذاكرة المتصفح الحالية (أضف رابط Firebase في الكود للمزامنة السحابية بين الأجهزة).";
+            records = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "[]");
+        }
+
+        currentDisplayedRecords = records;
+
+        if (records.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">لا توجد نتائج مسجلة حتى الآن.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = "";
+        records.forEach((rec, idx) => {
+            const isCheated = rec.status && rec.status.includes("غش");
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${idx + 1}</td>
+                <td><strong>${rec.studentName}</strong></td>
+                <td><strong style="color: var(--primary); font-size: 1.05rem;">${rec.score} / 80</strong></td>
+                <td>${rec.correctCount} / ${rec.totalQuestions}</td>
+                <td style="color: ${isCheated ? "var(--danger)" : "var(--success)"}; font-weight: 700;">${rec.status}</td>
+                <td style="font-size: 0.85rem; color: var(--text-muted);">${rec.timestamp}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // Export Results to Excel (CSV with UTF-8 BOM for Arabic support)
+    function exportToExcel() {
+        if (!currentDisplayedRecords || currentDisplayedRecords.length === 0) {
+            alert("لا توجد نتائج لتصديرها حالياً.");
+            return;
+        }
+
+        let csvContent = "\uFEFF";
+        csvContent += "الرقم,اسم الطالب الثلاثي,العلامة من 80,الإجابات الصحيحة,حالة الامتحان,التاريخ والوقت\n";
+
+        currentDisplayedRecords.forEach((rec, index) => {
+            const row = [
+                index + 1,
+                `"${rec.studentName}"`,
+                rec.score,
+                `${rec.correctCount} من ${rec.totalQuestions}`,
+                `"${rec.status}"`,
+                `"${rec.timestamp}"`
+            ].join(",");
+            csvContent += row + "\n";
+        });
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", "نتائج_امتحان_اللغة_الإنجليزية_BTEC.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    async function clearAllResults() {
+        if (!confirm("تحذير: هل أنت متأكد من مسح جميع نتائج الطلاب نهائياً؟ لا يمكن التراجع عن هذه الخطوة.")) {
+            return;
+        }
+
+        // Clear LocalStorage
+        localStorage.removeItem(LOCAL_STORAGE_KEY);
+
+        // Clear Firebase if configured
+        if (FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith("http")) {
+            try {
+                await fetch(`${FIREBASE_DB_URL}/exam_results.json`, {
+                    method: "DELETE"
+                });
+            } catch (err) {
+                console.error("Firebase Delete Error:", err);
+            }
+        }
+
+        loadTeacherResults();
+        alert("تم مسح جميع النتائج بنجاح.");
+    }
+</script>
+
+</body>
+</html>
